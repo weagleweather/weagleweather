@@ -1,0 +1,81 @@
+{
+ "forecasts": [
+  {
+   "date": "2026-12-17",
+   "sky": "rain",
+   "hi": 72,
+   "lo": 67,
+   "pop": 80,
+   "wind": "",
+   "summary": "",
+   "src": ""
+  },
+  {
+   "date": "2026-12-18",
+   "sky": "rain",
+   "hi": 74,
+   "lo": 67,
+   "pop": 67,
+   "wind": "ENE 21",
+   "summary": "Mostly cloudy with rain day and night; the wettest day, about 1.27\".",
+   "src": "Forecast: AguaceroWx, West Palm Beach (NBM 17z run), Dec 17."
+  },
+  {
+   "date": "2026-12-19",
+   "sky": "rain",
+   "hi": 69,
+   "lo": 61,
+   "pop": 57,
+   "wind": "NW 23",
+   "summary": "Morning showers, then drying out and cooler.",
+   "src": "Forecast: AguaceroWx, West Palm Beach (NBM 17z run), Dec 17."
+  },
+  {
+   "date": "2026-12-20",
+   "sky": "partly",
+   "hi": 73,
+   "lo": 70,
+   "pop": 1,
+   "wind": "NNE 14",
+   "summary": "Partly cloudy and dry.",
+   "src": "Forecast: AguaceroWx, West Palm Beach (NBM 17z run), Dec 17."
+  },
+  {
+   "date": "2026-12-21",
+   "sky": "cloudy",
+   "hi": 75,
+   "lo": 75,
+   "pop": 19,
+   "wind": "E 12",
+   "summary": "Mostly cloudy and mild.",
+   "src": "Forecast: AguaceroWx, West Palm Beach (NBM 17z run), Dec 17."
+  },
+  {
+   "date": "2026-12-22",
+   "sky": "rain",
+   "hi": 78,
+   "lo": 78,
+   "pop": 47,
+   "wind": "SE 20",
+   "summary": "Showers, warm and breezy.",
+   "src": "Forecast: AguaceroWx, West Palm Beach (NBM 17z run), Dec 17."
+  },
+  {
+   "date": "2026-12-23",
+   "sky": "storm",
+   "hi": 81,
+   "lo": 80,
+   "pop": 43,
+   "wind": "SSE 24",
+   "summary": "Scattered storms, warm and humid.",
+   "src": "Forecast: AguaceroWx, West Palm Beach (NBM 17z run), Dec 17."
+  }
+ ],
+ "discussion": {
+  "text": "Another soggy couple of days as a stalled front sits over South Florida. Waves of showers and isolated thunderstorms continue into Friday. Drier air moves in for the weekend.",
+  "updated": 1797541241535
+ },
+ "radar": {
+  "recorded": 1797543030000
+ }
+}
