@@ -41,7 +41,8 @@ nav a:hover{color:var(--ink)}
 
 <style>
 #radar{background:radial-gradient(1200px 500px at 70% 0%,#0f2244 0%,var(--bg) 70%)}
-#radar .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,3vw,44px);align-items:center}
+#radar .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,3vw,44px);align-items:start}
+#radar .me{display:block;width:clamp(150px,16vw,210px);height:auto;border-radius:14px;border:1px solid var(--line);margin:0 0 22px}
 #radar h1{font-size:clamp(38px,5vw,56px)}
 #radar .lede{color:var(--mute);font-size:17px;margin:14px 0 26px;max-width:34ch}
 .now{border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center}
@@ -60,6 +61,7 @@ button.ghost:hover{border-color:var(--mute)}
 <header class="band" id="radar">
   <div class="wrap">
     <div>
+      <img class="me" src="profile.jpg" width="505" height="505" alt="Painted portrait of the Weagle Weather forecaster in a navy suit, gesturing at a weather map">
       <h1>South Florida weather</h1>
       <p class="lede">Radar, the week ahead and the reasoning behind every forecast, from Palm Beach to the Keys.</p>
       <div class="now" id="today" aria-live="polite">
