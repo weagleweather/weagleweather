@@ -54,21 +54,71 @@
    "date": "2026-12-22",
    "sky": "rain",
    "hi": 78,
-   "lo": 78,
-   "pop": 47,
-   "wind": "SE 20",
-   "summary": "Showers, warm and breezy.",
-   "src": "Forecast: AguaceroWx, West Palm Beach (NBM 17z run), Dec 17."
+   "lo": 72,
+   "pop": 50,
+   "wind": "",
+   "summary": "Scattered showers, with a slight chance of a storm this evening.",
+   "src": "Forecast for West Palm Beach, based on National Weather Service data, Dec 22."
   },
   {
    "date": "2026-12-23",
+   "sky": "rain",
+   "hi": 82,
+   "lo": 74,
+   "pop": 30,
+   "wind": "",
+   "summary": "Warm and humid with a few showers.",
+   "src": "Forecast for West Palm Beach, based on National Weather Service data, Dec 22."
+  },
+  {
+   "date": "2026-12-24",
    "sky": "storm",
-   "hi": 81,
-   "lo": 80,
-   "pop": 43,
-   "wind": "SSE 24",
-   "summary": "Scattered storms, warm and humid.",
-   "src": "Forecast: AguaceroWx, West Palm Beach (NBM 17z run), Dec 17."
+   "hi": 84,
+   "lo": 57,
+   "pop": 90,
+   "wind": "",
+   "summary": "Very muggy. Showers likely in the afternoon, then rain and possible storms overnight with a cold front.",
+   "src": "Forecast for West Palm Beach, based on National Weather Service data, Dec 22."
+  },
+  {
+   "date": "2026-12-25",
+   "sky": "cloudy",
+   "hi": 66,
+   "lo": 61,
+   "pop": 10,
+   "wind": "",
+   "summary": "Mostly cloudy, breezy early and much cooler.",
+   "src": "Forecast for West Palm Beach, based on National Weather Service data, Dec 22."
+  },
+  {
+   "date": "2026-12-26",
+   "sky": "cloudy",
+   "hi": 74,
+   "lo": 67,
+   "pop": 20,
+   "wind": "",
+   "summary": "Mostly cloudy and milder.",
+   "src": "Forecast for West Palm Beach, based on National Weather Service data, Dec 22."
+  },
+  {
+   "date": "2026-12-27",
+   "sky": "partly",
+   "hi": 75,
+   "lo": 59,
+   "pop": 20,
+   "wind": "",
+   "summary": "Partly cloudy with a slight chance of a shower.",
+   "src": "Forecast for West Palm Beach, based on National Weather Service data, Dec 22."
+  },
+  {
+   "date": "2026-12-28",
+   "sky": "sunny",
+   "hi": 70,
+   "lo": 65,
+   "pop": 5,
+   "wind": "",
+   "summary": "Mostly sunny and cooler.",
+   "src": "Forecast for West Palm Beach, based on National Weather Service data, Dec 22."
   }
  ],
  "discussion": {
