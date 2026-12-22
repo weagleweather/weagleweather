@@ -83,8 +83,8 @@ button.ghost:hover{border-color:var(--mute)}
 <section class="band" id="board">
   <div class="wrap">
     <figure>
-      <img src="7day.png" width="1920" height="1080" alt="Weagle Weather 7-day forecast for Thursday, December 17: Today 74/73 rain 89%; Friday 74/67 showers likely 67%; Saturday 69/61 showers likely early 57%; Sunday 73/70 partly cloudy 1%; Monday 75/75 mostly cloudy 19%; Tuesday 78/78 chance of showers 47%; Wednesday 81/80 chance of storms 43%.">
-      <figcaption>The Weagle Weather 7-day board from AguaceroWx, as of Thursday, December 17.</figcaption>
+      <img id="bd" src="7day.png" width="1920" height="1080" alt="Weagle Weather 7-day forecast board for South Florida from AguaceroWx, with each day's high, low, rain chance and conditions.">
+      <figcaption id="bdCap">The Weagle Weather 7-day board from AguaceroWx.</figcaption>
     </figure>
   </div>
 </section>
@@ -208,10 +208,23 @@ function render(rows){
 
 {const v=$('rv'),bt=$('rvBtn');if(v&&bt){if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();bt.textContent='Play loop'}bt.addEventListener('click',()=>{if(v.paused){v.play().catch(()=>{});bt.textContent='Pause loop'}else{v.pause();bt.textContent='Play loop'}})}}
 
+let mR=0,mB=0;
+function loadMedia(){
+  fetch('media.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{
+    const r=m.radar||{},b=m.board||{};
+    if(r.recorded&&r.recorded!==mR){
+      const v=$('rv'),first=!mR;mR=r.recorded;
+      if(!first||v.getAttribute('src')==='radar.mp4'){const was=!v.paused||first;v.poster='radar.jpg?v='+mR;v.src='radar.mp4?v='+mR;if(was&&$('rvBtn').textContent==='Pause loop')v.play().catch(()=>{})}
+      $('rvCap').textContent='Recorded '+when(r.recorded)+(r.caption?' · '+r.caption:'')+' · updates every 10 minutes.';
+    }
+    if(b.recorded&&b.recorded!==mB){mB=b.recorded;$('bd').src='7day.png?v='+mB;$('bdCap').textContent='The Weagle Weather 7-day board from AguaceroWx, updated '+when(b.recorded)+'.'}
+  }).catch(()=>{});
+}
+loadMedia();setInterval(loadMedia,120000);
+
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   render(Array.isArray(d.forecasts)?d.forecasts:[]);
   if(d.discussion&&d.discussion.text){$('discText').textContent=d.discussion.text;if(d.discussion.updated)$('discWhen').textContent='Updated '+when(d.discussion.updated)}
-  if(d.radar&&d.radar.recorded)$('rvCap').textContent='Recorded '+when(d.radar.recorded)+' from AguaceroWx.';
 }).catch(()=>{render([]);$('todayS').textContent='Could not load the forecast.'});
 }
 </script>
