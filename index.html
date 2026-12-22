@@ -52,6 +52,8 @@ nav a:hover{color:var(--ink)}
 #radar video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#071226;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
 .tag{position:absolute;bottom:12px;left:12px;background:rgba(6,11,22,.75);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 10px;font-size:13px;display:flex;gap:8px;align-items:center}
 .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+button.ghost{min-height:44px;padding:0 18px;border-radius:10px;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;cursor:pointer}
+button.ghost:hover{border-color:var(--mute)}
 .ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--mute);font-size:14px}
 @media(max-width:860px){#radar .wrap{grid-template-columns:1fr}.vid{order:-1}}
 </style>
