@@ -1,0 +1,15 @@
+{
+    "radar":  {
+                  "recorded":  1798280972000,
+                  "caption":  "West Palm Beach: 54° and Clear"
+              },
+    "board":  {
+                  "recorded":  1798280972000
+              },
+    "temps":  {
+                  "recorded":  1798199962000
+              },
+    "tempsTall":  {
+                      "recorded":  1798213574000
+                  }
+}
