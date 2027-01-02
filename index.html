@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weagle Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#060b16;--s1:#0c1424;--s2:#111c31;--line:#1c2944;--ink:#e9eefa;--mute:#8d9cba;--blue:#3ea6ff;--sun:#ffc23d;--red:#e5323c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0;font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,36px)}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;justify-content:space-between;margin-bottom:22px}
+.head p,.mute{color:var(--mute);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(6,11,22,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:22px;min-height:60px}
+nav b{flex:none;white-space:nowrap;font:600 18px "Inter Tight",sans-serif;margin-right:auto;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+nav b i{flex:none;width:10px;height:22px;background:var(--red);border-radius:2px}
+nav .lk{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--mute);font-size:15px;padding:12px 0}
+nav a:hover{color:var(--ink)}
+.sub{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:#c8202a;color:#fff;font-weight:600;text-decoration:none}
+.sub:hover{background:#ad1a23}
+nav a.sub{min-height:38px;padding:0 14px;color:#fff}
+@media(max-width:560px){nav .wrap{flex-wrap:wrap;gap:0 12px;padding-top:10px}nav .lk{order:3;width:100%}html{scroll-padding-top:116px}}
+</style>
+<nav><div class="wrap">
+  <b><i></i>Weagle Weather</b>
+  <div class="lk"><a href="#radar">Radar</a><a href="#outlook">7-day</a><a href="#video">Video</a><a href="#discussion">Discussion</a><a href="#about">About</a></div>
+  <a class="sub" href="https://www.youtube.com/@weagleweather?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.5A3 3 0 0 0 1 7.200 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .4-4.800 31 31 0 0 0-.4-4.800zM9.800 15.500v-7l6 3.500z"/></svg>Subscribe</a>
+</div></nav>
+
+<style>
+#radar{background:radial-gradient(1200px 500px at 70% 0%,#0f2244 0%,var(--bg) 70%)}
+#radar .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,3vw,44px);align-items:start}
+#radar .me{display:block;width:clamp(150px,16vw,210px);height:auto;border-radius:14px;border:1px solid var(--line);margin:0 0 22px}
+#radar h1{font-size:clamp(38px,5vw,56px)}
+#radar .lede{color:var(--mute);font-size:17px;margin:14px 0 26px;max-width:34ch}
+.now{border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:center}
+.now .ic{width:56px;height:56px;color:var(--ink)}
+.now small{display:block;color:var(--mute);font-size:14px}
+.now .t{font:600 44px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.vf{position:relative}
+#radar video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:1px solid var(--line);background:#071226;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.tag{position:absolute;bottom:12px;left:12px;background:rgba(6,11,22,.75);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 10px;font-size:13px;display:flex;gap:8px;align-items:center}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+button.ghost{min-height:44px;padding:0 18px;border-radius:10px;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;cursor:pointer}
+button.ghost:hover{border-color:var(--mute)}
+.ctl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--mute);font-size:14px}
+@media(max-width:860px){#radar .wrap{grid-template-columns:1fr}.vid{order:-1}}
+</style>
+<header class="band" id="radar">
+  <div class="wrap">
+    <div>
+      <img class="me" src="profile.jpg" width="505" height="505" alt="Painted portrait of the Weagle Weather forecaster in a navy suit, gesturing at a weather map">
+      <h1>South Florida weather</h1>
+      <p class="lede">Radar, the week ahead and the reasoning behind every forecast, from Palm Beach to the Keys.</p>
+      <div class="now" id="today" aria-live="polite">
+        <div class="ic" id="todayIc"></div>
+        <div><small id="todayLbl">Today</small><div class="t" id="todayT">—</div><small id="todayS">Loading the latest forecast…</small></div>
+      </div>
+    </div>
+    <div class="vid">
+      <div class="vf"><video id="rv" src="radar.mp4" poster="radar.jpg" autoplay muted loop playsinline preload="auto" aria-label="AguaceroWx radar loop over South Florida, showing rain bands moving across Palm Beach, Broward and Miami-Dade"></video><span class="tag">Radar · last hour</span></div>
+      <div class="ctl"><button type="button" id="rvBtn" class="ghost">Pause loop</button><span id="rvCap">Radar loop from AguaceroWx.</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#board{padding-top:0}
+#board img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+#board figure{margin:0}
+#board figcaption{margin-top:10px;font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="board">
+  <div class="wrap">
+    <figure>
+      <img id="bd" src="7day.png" width="1920" height="1080" alt="Weagle Weather 7-day forecast board for South Florida from AguaceroWx, with each day's high, low, rain chance and conditions.">
+      <figcaption id="bdCap">The Weagle Weather 7-day board from AguaceroWx.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+#outlook{background:var(--s1);border-block:1px solid var(--line)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.day{background:var(--s1);padding:18px 16px;display:flex;flex-direction:column;gap:6px}
+.day h3{font-size:17px}
+.day .d{color:var(--mute);font-size:14px}
+.day .ic{width:48px;height:48px;color:var(--ink);margin:6px 0}
+.day .hl{font:600 28px "Inter Tight",sans-serif;letter-spacing:-.02em}.day .hl span{color:var(--mute);font-weight:500;font-size:20px}
+.days:empty{display:none}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--blue)}
+.day p{margin:4px 0 0;font-size:14px;color:#c3cde2}
+.empty{border:1px solid var(--line);border-radius:14px;padding:28px;max-width:640px}
+#src{margin:-12px 0 20px;font-size:14px}
+</style>
+<section class="band" id="outlook">
+  <div class="wrap">
+    <div class="head"><h2>7-day forecast</h2><p>°F · bar shows chance of rain</p></div>
+    <p class="mute" id="src"></p>
+    <div class="days" id="days"></div>
+    <div class="empty" id="empty" hidden><h3>No forecast posted yet</h3><p class="mute">Days posted from the forecaster's desk show up here, today first.</p></div>
+  </div>
+</section>
+
+<style>
+#video .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,3vw,44px);align-items:start}
+#video p{color:var(--mute);margin:14px 0 22px;max-width:36ch}
+#video iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;background:#071226}
+@media(max-width:860px){#video .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="video">
+  <div class="wrap">
+    <div>
+      <h2>Latest video forecast</h2>
+      <p>Steve walks through the South Florida forecast on YouTube. Subscribing is free.</p>
+      <a class="sub" href="https://www.youtube.com/@weagleweather?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.900.5A3 3 0 0 0 1 7.200 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.800a3 3 0 0 0 2.100 2.100c1.900.5 8.900.5 8.900.5s7 0 8.900-.5a3 3 0 0 0 2.100-2.100 31 31 0 0 0 .4-4.800 31 31 0 0 0-.4-4.800zM9.800 15.500v-7l6 3.500z"/></svg>Subscribe on YouTube</a>
+    </div>
+    <iframe src="https://www.youtube.com/embed/videoseries?list=UUCMcYE2C0mm1rcwIjKJyu9g" title="Latest Steve Weagle Weather video on YouTube" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen; web-share" allowfullscreen></iframe>
+  </div>
+</section>
+
+<style>
+#discussion .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+#discText{font:500 clamp(20px,2.2vw,26px)/1.45 "Inter Tight",sans-serif;letter-spacing:-.01em;white-space:pre-wrap;max-width:60ch;margin:0;border-left:3px solid var(--red);padding-left:22px}
+#discWhen{color:var(--mute);margin:14px 0 0 25px;font-size:14px}
+@media(max-width:760px){#discussion .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="discussion">
+  <div class="wrap">
+    <h2>Forecast discussion</h2>
+    <div><p id="discText">No discussion written yet.</p><p id="discWhen"></p></div>
+  </div>
+</section>
+
+<style>
+#about{border-top:1px solid var(--line)}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:20px 0 0;padding:0;list-style:none}
+.how li{background:var(--bg);padding:18px}
+.how b{display:block;font-family:"Inter Tight",sans-serif;font-weight:600;margin-bottom:4px}
+.how span{color:var(--mute);font-size:15px}
+.spon{margin:28px 0 0}
+.spon b{display:block;font:600 20px/1.2 "Inter Tight",sans-serif}
+.spon a{display:inline-block;padding:10px 0;color:var(--blue);overflow-wrap:anywhere}
+footer a{color:var(--ink);display:inline-block;padding:10px 0;margin:-10px 0}
+@media(max-width:760px){#about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div>
+      <p>Weagle Weather is an independent, personal forecast for South Florida. Read the data, weigh the models, make the call and explain it. Treat it as a second opinion; for warnings, always follow the National Weather Service.</p>
+      <ul class="how">
+        <li><b>Look up</b><span>Satellite, radar and surface observations.</span></li>
+        <li><b>Compare</b><span>Weigh the forecast models against each other.</span></li>
+        <li><b>Call it</b><span>Highs, lows, sky and rain chances for the week.</span></li>
+        <li><b>Explain</b><span>The reasoning, and the doubts.</span></li>
+      </ul>
+      <p class="spon" id="sponsor"><b>For sponsorship opportunities</b><a href="mailto:weaglesteve@gmail.com?subject=Weagle%20Weather%20sponsorship">weaglesteve@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+
+
+<style>
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:var(--ink);font-weight:600}
+</style>
+<footer><div class="wrap"><b>Weagle Weather</b><span>Independent forecasts for South Florida. For official warnings, follow the National Weather Service.</span><a href="mailto:weaglesteve@gmail.com?subject=Weagle%20Weather%20sponsorship">For sponsorship opportunities</a></div></footer>
+
+<script>
+{
+const SKY={sunny:'Sunny',partly:'Partly cloudy',cloudy:'Cloudy',rain:'Rain',storm:'Thunderstorms',snow:'Snow',fog:'Fog',wind:'Windy'};
+const C='<path d="M18 44h26a10 10 0 0 0 0-20 14 14 0 0 0-27-2A11 11 0 0 0 18 44z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>';
+const S=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#ffc23d" stroke-width="2.2"/>`+[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return `<path d="M${(x+c*(r+4)).toFixed(1)} ${(y+s*(r+4)).toFixed(1)}L${(x+c*(r+8)).toFixed(1)} ${(y+s*(r+8)).toFixed(1)}" stroke="#ffc23d" stroke-width="2.2" stroke-linecap="round"/>`}).join('');
+const R=n=>[18,30,42].slice(0,n).map(x=>`<path d="M${x+4} 50l-3 7" stroke="#3ea6ff" stroke-width="2.2" stroke-linecap="round"/>`).join('');
+function icon(k){
+  let b='';
+  if(k==='sunny')b=S(32,32,10);
+  else if(k==='partly')b=S(40,22,7)+C;
+  else if(k==='cloudy')b=C;
+  else if(k==='rain')b=C+R(3);
+  else if(k==='storm')b=C+'<path d="M33 47l-6 9h7l-4 8" fill="none" stroke="#ffc23d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  else if(k==='snow')b=C+'<g fill="#9fd0ff"><circle cx="22" cy="53" r="2"/><circle cx="32" cy="58" r="2"/><circle cx="42" cy="53" r="2"/></g>';
+  else if(k==='fog')b='<path d="M12 26h40M8 34h48M14 42h36M20 50h24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
+  else b='<path d="M8 24h30a7 7 0 1 0-7-7M8 34h40a7 7 0 1 1-7 7M8 44h22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 64 64" width="100%" height="100%" role="img" aria-label="${SKY[k]||''}">${b}</svg>`;
+}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const today=ymd(new Date());
+const $=id=>document.getElementById(id);
+const when=t=>new Date(t).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+
+function render(rows){
+  const up=rows.filter(r=>r.date>=today).sort((a,b)=>a.date<b.date?-1:1).slice(0,7);
+  $('empty').hidden=up.length>0;
+  $('days').innerHTML=up.map(r=>{
+    const d=parse(r.date),k=SKY[r.sky]?r.sky:'sunny',p=Math.max(0,Math.min(100,+r.pop||0));
+    const name=r.date===today?'Today':d.toLocaleDateString(undefined,{weekday:'long'});
+    const lo=r.lo===null||r.lo===''||r.lo===undefined?'—':esc(r.lo)+'°';
+    return `<article class="day"><h3>${esc(name)}</h3><div class="d">${esc(d.toLocaleDateString(undefined,{month:'short',day:'numeric'}))} · ${esc(SKY[k])}</div><div class="ic">${icon(k)}</div><div class="hl">${esc(r.hi)}° <span>${lo}</span></div><div class="bar" title="${p}% chance"><i style="width:${p}%"></i></div><div class="d">${p}% rain${r.wind?' · '+esc(r.wind):''}</div>${r.summary?`<p>${esc(r.summary)}</p>`:''}</article>`;
+  }).join('');
+  const s=up.find(r=>r.src);$('src').textContent=s?s.src:'';
+  const t=up[0];
+  if(t){
+    const k=SKY[t.sky]?t.sky:'sunny';
+    $('todayIc').innerHTML=icon(k);
+    $('todayLbl').textContent=t.date===today?'Today':parse(t.date).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+    $('todayT').textContent=t.lo==null||t.lo===''?`${t.hi}°`:`${t.hi}° / ${t.lo}°`;
+    $('todayS').textContent=t.summary||SKY[k];
+  }else{
+    $('todayIc').innerHTML=icon('partly');$('todayT').textContent='—';$('todayS').textContent='No forecast posted for today yet.';
+  }
+}
+
+{const v=$('rv'),bt=$('rvBtn');if(v&&bt){if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();bt.textContent='Play loop'}bt.addEventListener('click',()=>{if(v.paused){v.play().catch(()=>{});bt.textContent='Pause loop'}else{v.pause();bt.textContent='Play loop'}})}}
+
+let mR=0,mB=0;
+function loadMedia(){
+  fetch('media.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{
+    const r=m.radar||{},b=m.board||{};
+    if(r.recorded&&r.recorded!==mR){
+      const v=$('rv'),first=!mR;mR=r.recorded;
+      if(!first||v.getAttribute('src')==='radar.mp4'){const was=!v.paused||first;v.poster='radar.jpg?v='+mR;v.src='radar.mp4?v='+mR;if(was&&$('rvBtn').textContent==='Pause loop')v.play().catch(()=>{})}
+      $('rvCap').textContent='Recorded '+when(r.recorded)+(r.caption?' · '+r.caption:'')+' · updates every 10 minutes.';
+    }
+    if(b.recorded&&b.recorded!==mB){mB=b.recorded;$('bd').src='7day.png?v='+mB;$('bdCap').textContent='The Weagle Weather 7-day board from AguaceroWx, updated '+when(b.recorded)+'.'}
+  }).catch(()=>{});
+}
+loadMedia();setInterval(loadMedia,120000);
+
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  render(Array.isArray(d.forecasts)?d.forecasts:[]);
+  if(d.discussion&&d.discussion.text){$('discText').textContent=d.discussion.text;if(d.discussion.updated)$('discWhen').textContent='Updated '+when(d.discussion.updated)}
+}).catch(()=>{render([]);$('todayS').textContent='Could not load the forecast.'});
+}
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1d4aa0ddc6444b7697ed2c489961d27f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
